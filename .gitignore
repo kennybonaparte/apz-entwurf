@@ -6,7 +6,9 @@
 !film3d.js
 !assets/
 !assets/model/
-!assets/model/CarConcept.glb
+!assets/model/car.glb
+!assets/poster-d.jpg
+!assets/poster-m.jpg
 !assets/model/LICENSE.md
 .DS_Store
 !.nojekyll

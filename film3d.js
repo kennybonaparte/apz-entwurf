@@ -6,8 +6,10 @@ const canvas = document.getElementById('filmCanvas');
 const stage = canvas.parentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+const SHOT = new URLSearchParams(location.search).has('shot');
+const MOBILE = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOBILE, powerPreference: 'high-performance', preserveDrawingBuffer: SHOT });
+renderer.setPixelRatio(SHOT ? 2 : Math.min(devicePixelRatio, MOBILE ? 1.25 : 1.6));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.25;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -76,8 +78,8 @@ scene.add(studio);
 const pmrem = new THREE.PMREMGenerator(renderer);
 const envScene = new THREE.Scene(); envScene.add(buildStudio({ env: true }));
 const envStudio = pmrem.fromScene(envScene, 0.02).texture;
-const envScene2 = new THREE.Scene(); envScene2.add(buildStudio({ sunset: 1, env: true }));
-const envSunset = pmrem.fromScene(envScene2, 0.02).texture;
+let envSunset = null; // erst bei Bedarf berechnen (schnellerer Start)
+const getSunset = () => envSunset || (envSunset = pmrem.fromScene((() => { const s = new THREE.Scene(); s.add(buildStudio({ sunset: 1, env: true })); return s; })(), 0.02).texture);
 scene.environment = envStudio;
 
 // Boden: dunkel glänzend
@@ -118,7 +120,7 @@ function dirtTexture() {
   for (let i = 0; i < 1100; i++) {
     const r = rnd(10, 110), px = rnd(0, 1024), py = rnd(0, 1024);
     const g = x.createRadialGradient(px, py, 0, px, py, r); const tone = rnd(40, 95);
-    g.addColorStop(0, `rgba(${tone + 45},${tone + 28},${tone + 5},${rnd(.45, .9)})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    g.addColorStop(0, `rgba(${tone + 80},${tone + 58},${tone + 30},${rnd(.45, .9)})`); g.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2);
   }
   for (let i = 0; i < 7000; i++) { x.fillStyle = `rgba(${rnd(70, 125)},${rnd(55, 92)},${rnd(35, 60)},${rnd(.5, 1)})`; const s = rnd(1, 5); x.fillRect(rnd(0, 1024), rnd(0, 1024), s, s); }
@@ -145,7 +147,8 @@ dirtMat.onBeforeCompile = (sh) => {
       diffuseColor=vec4(tx.rgb*mix(1.,.8,low),tx.a);`);
 };
 
-new GLTFLoader().load('assets/model/CarConcept.glb', (gltf) => {
+const loadUI = document.getElementById('filmLoad'), loadBar = loadUI && loadUI.querySelector('span');
+new GLTFLoader().load('assets/model/car.glb', (gltf) => {
   const m = gltf.scene;
   // Ausrichtung automatisch finden: Länge → x, Höhe → y, Scheinwerfer vorne (+x), Dach oben
   const find = (n) => { let r = null; m.traverse((o) => { if (!r && o.name === n) r = o; }); return r; };
@@ -194,8 +197,15 @@ new GLTFLoader().load('assets/model/CarConcept.glb', (gltf) => {
   const hit = rc.intersectObject(m, true)[0]; if (hit) hoodPt.copy(hit.point);
   buildKeys();
   carReady = true;
-  document.documentElement.classList.add('car-ready');
-});
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('car-ready')));
+  if (SHOT) setTimeout(() => {
+    const k = new URLSearchParams(location.search).get('shot');
+    resize(); uFront.value = 3.0; const c0 = cam(0); camera.position.copy(c0.pos); camera.lookAt(c0.tgt); renderer.render(scene, camera);
+    fetch('http://127.0.0.1:8812/' + k, { method: 'POST', body: canvas.toDataURL('image/jpeg', 0.82) });
+  }, 300);
+}, (e) => {
+  if (loadBar && e.total) loadBar.style.width = `${Math.round((e.loaded / e.total) * 100)}%`;
+}, () => { if (loadUI) loadUI.classList.add('is-error'); });
 
 // Scheinwerfer-Licht (nur am Ende)
 const beams = [-1, 1].map((s) => {
@@ -203,7 +213,8 @@ const beams = [-1, 1].map((s) => {
   l.position.set(2.2, 0.7, s * 0.7); l.target.position.set(8, 0, s * 1.2); car.add(l, l.target); return l;
 });
 const warm = new THREE.DirectionalLight(0xff8a3c, 0); warm.position.set(10, 3, 2); scene.add(warm);
-const key = new THREE.SpotLight(0xffffff, 40, 20, 0.7, 0.8, 1.5); key.position.set(0, 4.2, 0); key.target.position.set(0, 0, 0); scene.add(key, key.target);
+const key = new THREE.SpotLight(0xffffff, 110, 20, 0.75, 0.7, 1.3);
+const fill = new THREE.DirectionalLight(0xffffff, 1.1); fill.position.set(6, 3, 6); scene.add(fill); key.position.set(0, 4.2, 0); key.target.position.set(0, 0, 0); scene.add(key, key.target);
 scene.add(new THREE.HemisphereLight(0x334, 0x000, 0.35));
 
 /* ---------- Sprühwasser (Hochdruck) ---------- */
@@ -212,7 +223,7 @@ function dotTex() {
   const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(220,235,255,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)');
   x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
 }
-const N = 3000;
+const N = MOBILE ? 1200 : 3000;
 const sprayGeo = new THREE.BufferGeometry();
 const pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), life = new Float32Array(N);
 sprayGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -259,7 +270,13 @@ function cam(p) {
   let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
   const a = KEYS[i], b = KEYS[i + 1];
   const t = ease(Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p))));
-  return { pos: a.pos.clone().lerp(b.pos, t), tgt: a.tgt.clone().lerp(b.tgt, t) };
+  const pos = a.pos.clone().lerp(b.pos, t), tgt = a.tgt.clone().lerp(b.tgt, t);
+  // Hochformat: in den Totalen weiter zurück, damit das ganze Auto ins Bild passt
+  if (W / H < 0.9) {
+    const wide = 1 - Math.min(smooth(0.38, 0.5, p), 1 - smooth(0.82, 0.9, p));
+    pos.sub(tgt).multiplyScalar(1 + 0.45 * wide).add(tgt);
+  }
+  return { pos, tgt };
 }
 
 /* ---------- Größe / Bildausschnitt ---------- */
@@ -322,7 +339,7 @@ function frame(now) {
   // Finale: Licht an, Tor auf, losfahren
   const fin = smooth(0.84, 0.97, p);
   const sunsetNow = fin > 0.35;
-  if (sunsetNow !== envIsSunset) { scene.environment = sunsetNow ? envSunset : envStudio; envIsSunset = sunsetNow; }
+  if (sunsetNow !== envIsSunset) { scene.environment = sunsetNow ? getSunset() : envStudio; envIsSunset = sunsetNow; }
   const lightOn = smooth(0.82, 0.86, p);
   const flick = lightOn > 0 && lightOn < 1 ? (Math.sin(t * 60) > 0 ? 1 : 0.3) : 1;
   headMats.forEach((mt) => { mt.emissiveIntensity = 0.2 + 12 * lightOn * flick; });

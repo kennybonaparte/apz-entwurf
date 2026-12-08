@@ -7,7 +7,9 @@
 <meta name="description" content="APZ Autopflegezentrum: Innenaufbereitung, Lackpolitur, Keramikversiegelung und Lederpflege. Termin online in einer Minute anfragen.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="stylesheet" href="styles.css?v=36">
+<link rel="preload" href="assets/model/car.glb" as="fetch" type="model/gltf-binary" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
 
@@ -31,7 +33,12 @@
   <!-- FILM: Scroll-Film -->
   <section class="film" id="film">
     <div class="film__stage">
+      <picture class="film__poster" aria-hidden="true">
+        <source media="(max-width: 820px)" srcset="assets/poster-m.jpg">
+        <img src="assets/poster-d.jpg" alt="" fetchpriority="high" decoding="async">
+      </picture>
       <canvas class="film__canvas" id="filmCanvas" aria-hidden="true"></canvas>
+      <div class="film__load" id="filmLoad" aria-hidden="true"><span></span></div>
       <div class="film__shade"></div>
 
       <div class="film__copy">
@@ -260,7 +267,7 @@
 </dialog>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script src="app.js?v=36"></script>
-<script type="module" src="film3d.js?v=36"></script>
+<script src="app.js?v=40"></script>
+<script type="module" src="film3d.js?v=40"></script>
 </body>
 </html>
