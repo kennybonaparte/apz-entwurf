@@ -3,12 +3,9 @@
 !index.html
 !styles.css
 !app.js
-!film3d.js
+!film.js
 !assets/
-!assets/model/
-!assets/model/car.glb
-!assets/poster-d.jpg
-!assets/poster-m.jpg
-!assets/model/LICENSE.md
+!assets/film/
 .DS_Store
 !.nojekyll
+!assets/film/*

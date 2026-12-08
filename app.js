@@ -51,7 +51,7 @@
     window.__apzP = p;
     bar.style.width = `${p * 100}%`;
     lines.forEach((l) => l.classList.toggle('is-active', p >= +l.dataset.from && p < +l.dataset.to));
-    const stage = p < .36 ? 0 : p < .54 ? 1 : p < .82 ? 2 : 3;
+    const stage = p < .22 ? 0 : p < .45 ? 1 : p < .65 ? 2 : 3;
     stepsLi.forEach((li, i) => li.classList.toggle('is-on', i === stage));
     hint.classList.toggle('is-off', p > .03);
     quick.classList.toggle('is-in', p > .86);
