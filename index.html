@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APZ Autopflegezentrum – Fahrzeugaufbereitung auf Showroom-Niveau</title>
+<meta name="description" content="APZ Autopflegezentrum: Innenaufbereitung, Lackpolitur, Keramikversiegelung und Lederpflege. Termin online in einer Minute anfragen.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="styles.css?v=36">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="APZ Autopflegezentrum – nach oben">
+    <span class="brand__apz">APZ</span>
+    <span class="brand__name">Autopflege&shy;zentrum</span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation">
+    <a href="#film">Ergebnis</a>
+    <a href="#leistungen">Leistungen</a>
+    <a href="#ablauf">Ablauf</a>
+    <a href="#fragen">Fragen</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <button class="btn btn--primary btn--sm" data-open-booking>Termin buchen</button>
+</header>
+
+<main id="top">
+
+  <!-- FILM: Scroll-Film -->
+  <section class="film" id="film">
+    <div class="film__stage">
+      <canvas class="film__canvas" id="filmCanvas" aria-hidden="true"></canvas>
+      <div class="film__shade"></div>
+
+      <div class="film__copy">
+        <div class="film__line is-active" data-from="0" data-to=".13">
+          <h1><span>Bring ihn</span><span class="hl">dreckig.</span></h1>
+          <p>Fahrzeugaufbereitung auf Showroom-Niveau. Innen, außen, Lack.</p>
+        </div>
+        <div class="film__line" data-from=".13" data-to=".36">
+          <h2><span>Scroll zum</span><span class="hl">Waschen.</span></h2>
+          <p>Handwäsche. Kein Kratzer, kein Schleier.</p>
+        </div>
+        <div class="film__line" data-from=".36" data-to=".52">
+          <h2><span>Schau</span><span class="hl">genauer hin.</span></h2>
+          <p>Ein Neuwagen-Look beginnt im Lack.</p>
+        </div>
+        <div class="film__line" data-from=".52" data-to=".82">
+          <h2><span>Kratzer raus.</span><span class="hl">Glanz drauf.</span></h2>
+          <p>Politur und Keramikversiegelung – spiegelglatt für Jahre.</p>
+        </div>
+        <div class="film__line film__line--end" data-from=".82" data-to="1.01">
+          <h2><span>Schlüssel zurück.</span><span class="hl">Kinnlade runter.</span></h2>
+          <p>Termin in 60 Sekunden – wir melden uns sofort.</p>
+        </div>
+      </div>
+
+      <form class="quick" id="quick" novalidate>
+        <div class="quick__form">
+          <p class="quick__eyebrow">Termin sichern</p>
+          <div class="quick__pk" role="radiogroup" aria-label="Paket">
+            <label><input type="radio" name="qpkg" value="innen"><span>Innen</span></label>
+            <label><input type="radio" name="qpkg" value="komplett" checked><span>Komplett</span></label>
+            <label><input type="radio" name="qpkg" value="keramik"><span>Keramik</span></label>
+          </div>
+          <div class="quick__row">
+            <input name="qname" placeholder="Name" autocomplete="name" aria-label="Name">
+            <input name="qphone" type="tel" placeholder="Telefon" autocomplete="tel" aria-label="Telefon">
+          </div>
+          <button class="btn btn--primary" type="submit">Termin anfragen · ab <span id="qprice">229</span> €</button>
+          <button class="quick__more" type="button" data-open-booking>Mehr Optionen</button>
+        </div>
+        <div class="quick__done" hidden>
+          <div class="done__check">✓</div>
+          <strong>Du bist eingetragen.</strong>
+          <span>Wir rufen dich kurzfristig zurück.</span>
+        </div>
+      </form>
+
+      <div class="film__hint" id="filmHint"><span></span>Scrollen</div>
+      <ol class="film__steps" aria-hidden="true">
+        <li>Wäsche</li><li>Lack</li><li>Politur</li><li>Termin</li>
+      </ol>
+      <div class="film__bar"><span id="filmBar"></span></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Keramikversiegelung</span><i>✦</i><span>Lackpolitur</span><i>✦</i><span>Innenaufbereitung</span><i>✦</i><span>Lederpflege</span><i>✦</i><span>Felgenreinigung</span><i>✦</i><span>Scheinwerfer</span><i>✦</i>
+      <span>Keramikversiegelung</span><i>✦</i><span>Lackpolitur</span><i>✦</i><span>Innenaufbereitung</span><i>✦</i><span>Lederpflege</span><i>✦</i><span>Felgenreinigung</span><i>✦</i><span>Scheinwerfer</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- LEISTUNGEN -->
+  <section class="section" id="leistungen">
+    <div class="section__head reveal">
+      <p class="eyebrow">Leistungen &amp; Preise</p>
+      <h2>Ehrliche Preise.<br><span class="accent">Sichtbare Ergebnisse.</span></h2>
+    </div>
+
+    <div class="size-switch reveal" role="radiogroup" aria-label="Fahrzeuggröße">
+      <button role="radio" aria-checked="true" data-size="1">Kleinwagen</button>
+      <button role="radio" aria-checked="false" data-size="1.2">Limousine</button>
+      <button role="radio" aria-checked="false" data-size="1.4">SUV / Van</button>
+      <span class="size-switch__pill"></span>
+    </div>
+
+    <div class="cards" id="cards"></div>
+    <p class="note">Beispielpreise inkl. MwSt. – endgültiger Festpreis nach kurzer Fahrzeugsichtung.</p>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="section" id="ablauf">
+    <div class="section__head reveal">
+      <p class="eyebrow">So läuft's</p>
+      <h2>Drei Schritte.<br><span class="accent">Null Aufwand.</span></h2>
+    </div>
+    <ol class="flow">
+      <li class="reveal"><span class="flow__n">1</span><h3>Termin anfragen</h3><p>Paket wählen, Wunschtermin angeben – dauert eine Minute. Wir bestätigen kurzfristig.</p></li>
+      <li class="reveal"><span class="flow__n">2</span><h3>Auto abgeben</h3><p>Vorbeibringen oder abholen lassen. Vor Ort schauen wir gemeinsam drauf und nennen den Festpreis.</p></li>
+      <li class="reveal"><span class="flow__n">3</span><h3>Schlüssel zurück</h3><p>Einsteigen, durchatmen, staunen. Das war's.</p></li>
+    </ol>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="band">
+        <div class="band__inner reveal">
+      <h2>Bereit für den<br><span class="shine">Neuwagen-Moment?</span></h2>
+      <button class="btn btn--primary btn--lg" data-open-booking>Jetzt Termin anfragen</button>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="fragen">
+    <div class="section__head reveal">
+      <p class="eyebrow">Häufige Fragen</p>
+      <h2>Kurz &amp; klar.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Wie lange dauert eine Aufbereitung?</summary><p>Innen oder außen meist 2–4 Stunden, Komplettaufbereitung ein Tag. Politur und Keramik 1–3 Tage, je nach Zustand.</p></details>
+      <details class="reveal"><summary>Muss ich dabei bleiben?</summary><p>Nein. Sie geben das Auto ab oder wir holen es, und wir melden uns, sobald es fertig ist.</p></details>
+      <details class="reveal"><summary>Wie lange hält eine Keramikversiegelung?</summary><p>Je nach Produkt und Pflege mehrere Jahre. Wir beraten Sie, welche Stufe zu Ihrem Fahrzeug passt.</p></details>
+      <details class="reveal"><summary>Stehen die Preise fest?</summary><p>Die Preise sind Richtwerte nach Fahrzeuggröße. Den Festpreis nennen wir nach kurzer Sichtung – vor Arbeitsbeginn, ohne Überraschungen.</p></details>
+      <details class="reveal"><summary>Machen Sie auch Leasing-Rückgaben?</summary><p>Ja. Wir bereiten Ihr Fahrzeug so auf, dass es bei der Rückgabe bestmöglich dasteht.</p></details>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="section contact" id="kontakt">
+    <div class="contact__grid">
+      <div class="reveal">
+        <p class="eyebrow">Kontakt</p>
+        <h2>APZ<br><span class="accent">Autopflegezentrum</span></h2>
+        <ul class="contact__list">
+          <li><span>Adresse</span>Musterstraße 1, 00000 Musterstadt</li>
+          <li><span>Telefon</span><a href="tel:+490000000000">0000 000 000</a></li>
+          <li><span>WhatsApp</span><a href="#" data-open-booking>Anfrage per WhatsApp</a></li>
+          <li><span>Öffnungszeiten</span>Mo–Fr 8–18 Uhr · Sa 9–14 Uhr</li>
+        </ul>
+        <button class="btn btn--primary" data-open-booking>Termin anfragen</button>
+      </div>
+      <div class="contact__map reveal" aria-label="Kartenplatzhalter">
+        <div class="map__grid"></div>
+        <div class="map__pin"><span></span></div>
+        <p>Karte wird nach Klick geladen (Datenschutz)</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__brand"><span class="brand__apz">APZ</span> Autopflegezentrum</div>
+  <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+  <p>© <span id="year"></span> APZ Autopflegezentrum · 3D-Modell „Car Concept“: Eric Chadwick / Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></p>
+</footer>
+
+<!-- Mobile: Buchen-Leiste -->
+<div class="mbar">
+  <a class="mbar__call" href="tel:+490000000000" aria-label="Anrufen">☎</a>
+  <button class="btn btn--primary" data-open-booking>Termin buchen</button>
+</div>
+
+<!-- BUCHUNG -->
+<dialog class="booking" id="booking" aria-labelledby="bookingTitle">
+  <form class="booking__form" id="bookingForm" novalidate>
+    <header class="booking__head">
+      <div>
+        <p class="eyebrow">Termin anfragen</p>
+        <h2 id="bookingTitle">Dein Neuwagen-Moment</h2>
+      </div>
+      <button type="button" class="booking__close" data-close aria-label="Schließen">✕</button>
+    </header>
+
+    <div class="booking__body">
+      <fieldset>
+        <legend><span>1</span> Paket</legend>
+        <div class="opts opts--pkg" id="pkgOpts"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span> Fahrzeuggröße</legend>
+        <div class="opts opts--seg">
+          <label><input type="radio" name="size" value="1" checked><span>Kleinwagen</span></label>
+          <label><input type="radio" name="size" value="1.2"><span>Limousine</span></label>
+          <label><input type="radio" name="size" value="1.4"><span>SUV / Van</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>3</span> Extras</legend>
+        <div class="opts opts--extra" id="extraOpts"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>4</span> Wunschtermin</legend>
+        <div class="row2">
+          <label class="field"><span>Datum</span><input type="date" name="date" id="dateInput" required></label>
+          <label class="field"><span>Uhrzeit</span>
+            <select name="time" required>
+              <option value="">Bitte wählen</option>
+              <option>08:00</option><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" name="pickup"><span>Hol- &amp; Bringservice gewünscht</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>5</span> Kontakt</legend>
+        <div class="row2">
+          <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>Telefon</span><input name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label class="field"><span>Fahrzeug &amp; Anmerkung <em>(optional)</em></span><input name="car" placeholder="z. B. Mercedes G 63, Hundehaare im Kofferraum"></label>
+        <label class="check"><input type="checkbox" name="consent" required><span>Ich bin einverstanden, dass APZ mich zur Terminabstimmung kontaktiert. <a href="#">Datenschutz</a></span></label>
+      </fieldset>
+    </div>
+
+    <footer class="booking__foot">
+      <div class="total">
+        <small id="sumLine">Komplett · Kleinwagen</small>
+        <strong>ab <span id="sumPrice">229</span> €</strong>
+      </div>
+      <button type="submit" class="btn btn--primary">Anfrage senden</button>
+    </footer>
+    <p class="booking__err" id="bookingErr" role="alert"></p>
+  </form>
+
+  <div class="booking__done" id="bookingDone" hidden>
+    <div class="done__check">✓</div>
+    <h2>Anfrage ist raus.</h2>
+    <p>Wir melden uns kurzfristig zur Bestätigung.</p>
+    <p class="note">Entwurf: Hier wird später per E-Mail bzw. WhatsApp an APZ gesendet.</p>
+    <button class="btn btn--ghost" data-close>Schließen</button>
+  </div>
+</dialog>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="app.js?v=36"></script>
+<script type="module" src="film3d.js?v=36"></script>
+</body>
+</html>

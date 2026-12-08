@@ -1,0 +1,12 @@
+*
+!.gitignore
+!index.html
+!styles.css
+!app.js
+!film3d.js
+!assets/
+!assets/model/
+!assets/model/CarConcept.glb
+!assets/model/LICENSE.md
+.DS_Store
+!.nojekyll
